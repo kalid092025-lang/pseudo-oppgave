@@ -1,0 +1,102 @@
+
+/* Oppgave 1.1 - Animated line before h1 */
+h1 {
+    display: flex;
+    align-items: center;
+}
+h1::before {
+    content: "";
+    display: block;
+    height: 10px;
+    width: 0; 
+    background-color: blue;
+    margin-right: 10px;
+    animation: growLine 1s forwards; 
+}
+
+@keyframes growLine {
+    to {
+        width: 50px; 
+    }
+}
+
+
+li {
+    display: flex;
+    align-items: center;
+    width: 200px;
+    justify-content: flex-start;
+    padding: 5px;
+   
+}
+li::after {
+    content: "★";
+    color: gold;
+    margin-left: 10px;
+    transition: transform 0.2s;
+}
+
+/* Pop effect on hover */
+li:hover::after {
+    transform: scale(1.5); 
+}
+
+/* Oppgave 2.1 - Odd list items blue */
+li:nth-child(odd) {
+    background-color: lightblue;
+}
+
+/* Oppgave 2.2 - Button hover */
+button:hover {
+    background-color: blue;
+    color: aliceblue;
+}
+
+/* Oppgave 2.3 - First and last li brown */
+li:first-child,
+li:last-child {
+    background-color: brown;
+    color: white;
+}
+
+/* Oppgave 2.4 - Exclude the 3rd li */
+li:not(:nth-child(3)) {
+    border: 2px solid green;
+}
+.fremhevet {
+    position: relative;
+    padding: 20px;
+    margin: 20px 0;
+    background-color: #f0f0f0;
+    text-align: center;
+}
+.fremhevet::before,
+.fremhevet::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: blue;
+}
+.fremhevet::before {
+    top: -5px;
+    left: -5px;
+}
+.fremhevet::after {
+    bottom: -5px;
+    right: -5px;
+}
+
+/*  fokus-effekt */
+input:focus {
+    outline: none;
+    border: 2px solid blue;
+    box-shadow: 0 0 5px blue;
+}
+
+/*  spesifikk underseksjon */
+.seksjon .boks:nth-of-type(2) {
+    background-color: lightgreen;
+    padding: 10px;
+    border-radius: 5px;
+}
